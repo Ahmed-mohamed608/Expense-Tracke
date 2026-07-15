@@ -1,0 +1,161 @@
+.page-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 30px 20px 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1 {
+  font-size: 28px;
+  color: #1a1a2e;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: 18px;
+  color: #1a1a2e;
+  margin: 32px 0 14px;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 12px;
+}
+
+.summary-card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: white;
+}
+
+.summary-card.spent {
+  background: #e74c3c;
+}
+
+.summary-card.earned {
+  background: #2ecc71;
+}
+
+.summary-card.saved {
+  background: #3498db;
+}
+
+.summary-card .label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.summary-card .amount {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 60px;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-name {
+  font-size: 14px;
+  color: #444;
+}
+
+.bar-track {
+  background: #eee;
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.category-amount {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.chart-container {
+  position: relative;
+  height: 250px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead {
+  background: #6c5ce7;
+  color: white;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.income-cell {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.expense-cell {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status.saved {
+  color: #2ecc71;
+}
+
+.status.deficit {
+  color: #e74c3c;
+}
+
+.empty-state {
+  text-align: center;
+  color: #999;
+  padding: 30px;
+  font-size: 14px;
+}

@@ -1,0 +1,87 @@
+<div class="page-container">
+  <div class="header-row">
+    <div>
+      <p class="greeting">Welcome back, {{ userName }} 👋</p>
+      <h1>My Expenses</h1>
+    </div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="balance-card">
+    <span class="label">Total Balance</span>
+    <span class="amount">${{ totalBalance.toFixed(2) }}</span>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-card income">
+      <span class="label">Income</span>
+      <span class="amount">${{ totalIncome.toFixed(2) }}</span>
+    </div>
+    <div class="summary-card expense">
+      <span class="label">Expense</span>
+      <span class="amount">${{ totalExpense.toFixed(2) }}</span>
+    </div>
+  </div>
+
+  <h2>Add New</h2>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <form (ngSubmit)="onAddTransaction()" class="add-form">
+    <input
+      type="text"
+      [(ngModel)]="description"
+      name="description"
+      placeholder="Description"
+    />
+
+    <div class="form-row">
+      <input
+        type="number"
+        [(ngModel)]="amount"
+        name="amount"
+        placeholder="Amount"
+      />
+
+      <select [(ngModel)]="type" name="type">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+    </div>
+
+    <select [(ngModel)]="category" name="category" class="category-select">
+      <option value="food">Food</option>
+      <option value="transport">Transport</option>
+      <option value="shopping">Shopping</option>
+      <option value="entertainment">Entertainment</option>
+      <option value="salary">Salary</option>
+      <option value="other">Other</option>
+    </select>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Adding...' : 'Add Transaction' }}
+    </button>
+  </form>
+
+  <h2>Recent</h2>
+
+  <div class="transactions-list">
+    <div class="transaction-item" *ngFor="let t of recentTransactions">
+      <span class="description">{{ t.description }}</span>
+      <div class="right-side">
+        <span [class]="t.type === 'income' ? 'amount income' : 'amount expense'">
+          ${{ t.amount.toFixed(2) }}
+        </span>
+        <span [class]="t.type === 'income' ? 'dot income' : 'dot expense'"></span>
+        <button class="delete-btn" (click)="deleteTransaction(t._id, $event)">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="recentTransactions.length === 0">
+      No transactions yet. Add your first one above!
+    </div>
+  </div>
+  <app-nav-bar></app-nav-bar>
+</div>

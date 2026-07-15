@@ -1,0 +1,234 @@
+.page-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 20px 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 28px;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  color: #1a1a2e;
+  margin: 24px 0 12px;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid #e0e0e0;
+  color: #666;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.logout-btn:hover {
+  background: #f5f5f7;
+}
+
+.balance-card {
+  background: #6c5ce7;
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.balance-card .label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.balance-card .amount {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.summary-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.summary-card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-card.income {
+  background: #e8f5e9;
+}
+
+.summary-card.expense {
+  background: #fde8e8;
+}
+
+.summary-card .label {
+  font-size: 13px;
+  color: #666;
+}
+
+.summary-card.income .amount {
+  color: #2e7d32;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.summary-card.expense .amount {
+  color: #e74c3c;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+input,
+select {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  width: 100%;
+  background: #fafafa;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #6c5ce7;
+}
+
+.category-select {
+  width: 100%;
+}
+
+button[type='submit'] {
+  padding: 14px;
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  background: #fde8e8;
+  color: #e74c3c;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f7f9;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.transaction-item .description {
+  font-size: 15px;
+  color: #1a1a2e;
+}
+
+.right-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amount.income {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.amount.expense {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.income {
+  background: #2e7d32;
+}
+
+.dot.expense {
+  background: #e74c3c;
+}
+
+.empty-state {
+  text-align: center;
+  color: #999;
+  padding: 30px;
+  font-size: 14px;
+}
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  background: #fde8e8;
+  color: #e74c3c;
+}
+.greeting {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 4px;
+}

@@ -1,0 +1,29 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Sign Up</h1>
+
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label>Name</label>
+      <input type="text" [(ngModel)]="name" name="name" placeholder="Your name" />
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" name="email" placeholder="you@example.com" />
+
+      <label>Phone (optional)</label>
+      <input type="text" [(ngModel)]="phone" name="phone" placeholder="Phone number" />
+
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" />
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+<div class="page-container">
+  <h1>Summary</h1>
+
+  <div class="summary-cards">
+    <div class="summary-card spent">
+      <span class="label">Spent</span>
+      <span class="amount">${{ totalSpent.toFixed(0) }}</span>
+    </div>
+    <div class="summary-card earned">
+      <span class="label">Earned</span>
+      <span class="amount">${{ totalEarned.toFixed(0) }}</span>
+    </div>
+    <div class="summary-card saved">
+      <span class="label">Saved</span>
+      <span class="amount">${{ totalSaved.toFixed(0) }}</span>
+    </div>
+  </div>
+
+  <h2>By Category</h2>
+  <div class="category-list">
+    <div class="category-row" *ngFor="let c of categoryTotals">
+      <span class="category-name">{{ c.category }}</span>
+      <div class="bar-track">
+        <div
+          class="bar-fill"
+          [style.width.%]="c.percentage"
+          [style.background]="c.color"
+        ></div>
+      </div>
+      <span class="category-amount" [style.color]="c.color">
+        ${{ c.amount.toFixed(0) }}
+      </span>
+    </div>
+
+    <div class="empty-state" *ngIf="categoryTotals.length === 0">
+      No expenses recorded yet.
+    </div>
+  </div>
+
+  <h2>Monthly (Income vs Expense)</h2>
+  <div class="chart-container">
+    <canvas #monthlyChart></canvas>
+  </div>
+
+  <h2>Monthly Details</h2>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Income</th>
+          <th>Expense</th>
+          <th>Balance</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of monthlyReport">
+          <td>{{ r.month }}/{{ r.year }}</td>
+          <td class="income-cell">${{ r.income.toFixed(0) }}</td>
+          <td class="expense-cell">${{ r.expense.toFixed(0) }}</td>
+          <td>${{ r.balance.toFixed(0) }}</td>
+          <td [class]="r.status === 'Saved' ? 'status saved' : 'status deficit'">
+            {{ r.status }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="empty-state" *ngIf="monthlyReport.length === 0">
+      No monthly data yet.
+    </div>
+  </div>
+  <app-nav-bar></app-nav-bar>
+</div>
