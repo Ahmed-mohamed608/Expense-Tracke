@@ -49,6 +49,17 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  isAdmin(): boolean {
+    const user = this.getCurrentUser();
+    return user?.role === 'admin';
+  }
+
+  getAllUsers(): Observable<{ status: string; count: number; data: { users: User[] } }> {
+    return this.http.get<{ status: string; count: number; data: { users: User[] } }>(
+      `${this.apiUrl}/users`
+    );
+  }
+
   private saveSession(res: AuthResponse): void {
     localStorage.setItem(this.tokenKey, res.token);
     localStorage.setItem(this.userKey, JSON.stringify(res.data.user));

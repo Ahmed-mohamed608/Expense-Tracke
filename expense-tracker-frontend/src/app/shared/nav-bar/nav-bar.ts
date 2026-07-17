@@ -12,6 +12,10 @@ import { AuthService } from '../../services/auth.service';
 export class NavBar {
   constructor(private authService: AuthService, private router: Router) {}
 
+  get isAdmin(): boolean {
+    return this.authService.isAdmin();
+  }
+
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);

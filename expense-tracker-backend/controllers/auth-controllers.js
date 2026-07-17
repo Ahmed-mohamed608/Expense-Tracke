@@ -86,8 +86,28 @@ const getProfile = async (req, res) => {
   });
 };
 
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("-password");
+
+    res.status(200).json({
+      status: "success",
+      count: users.length,
+      data: {
+        users,
+      },
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: "error",
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   signup,
   login,
   getProfile,
+  getAllUsers,
 };

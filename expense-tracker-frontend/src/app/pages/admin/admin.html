@@ -1,0 +1,25 @@
+<div class="page-container">
+  <h1>All Users</h1>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="loading" *ngIf="isLoading">Loading users...</div>
+
+  <div class="users-list" *ngIf="!isLoading && users.length > 0">
+    <div class="user-card" *ngFor="let u of users">
+      <div class="user-info">
+        <span class="user-name">{{ u.name }}</span>
+        <span class="user-email">{{ u.email }}</span>
+      </div>
+      <span [class]="u.role === 'admin' ? 'role-badge admin' : 'role-badge user'">
+        {{ u.role }}
+      </span>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && users.length === 0">
+    No users found.
+  </div>
+
+  <app-nav-bar></app-nav-bar>
+</div>

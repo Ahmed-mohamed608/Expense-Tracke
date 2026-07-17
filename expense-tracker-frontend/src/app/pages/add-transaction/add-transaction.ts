@@ -21,6 +21,7 @@ export class AddTransaction {
   type: TransactionType = 'expense';
   category: TransactionCategory = 'other';
   date: string = new Date().toISOString().split('T')[0];
+  selectedFile: File | null = null;
   errorMessage = '';
   isLoading = false;
 
@@ -32,6 +33,13 @@ export class AddTransaction {
 
   setType(type: TransactionType): void {
     this.type = type;
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
   }
 
   onSave(): void {
@@ -50,6 +58,10 @@ export class AddTransaction {
     formData.append('type', this.type);
     formData.append('category', this.category);
     formData.append('date', this.date);
+
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile);
+    }
 
     this.transactionService.createTransaction(formData).subscribe({
       next: () => {

@@ -67,6 +67,12 @@
 
   <div class="transactions-list">
     <div class="transaction-item" *ngFor="let t of recentTransactions">
+      <img
+        *ngIf="t.image"
+        [src]="'http://localhost:3002/uploads/' + t.image"
+        class="transaction-thumb"
+        alt="receipt"
+      />
       <span class="description">{{ t.description }}</span>
       <div class="right-side">
         <span [class]="t.type === 'income' ? 'amount income' : 'amount expense'">

@@ -232,3 +232,19 @@ button[type='submit']:disabled {
   color: #999;
   margin: 0 0 4px;
 }
+.transaction-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+}
+
+.transaction-item .description {
+  flex: 1;
+}

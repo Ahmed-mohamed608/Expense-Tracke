@@ -4,7 +4,9 @@ import { Signup } from './pages/signup/signup';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { AddTransaction } from './pages/add-transaction/add-transaction';
 import { Report } from './pages/report/report';
+import { Admin } from './pages/admin/admin';
 import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -17,5 +19,6 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   { path: 'report', component: Report, canActivate: [authGuard] },
+  { path: 'admin', component: Admin, canActivate: [adminGuard] },
   { path: '**', redirectTo: 'login' },
 ];

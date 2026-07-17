@@ -112,3 +112,8 @@ select:focus {
   margin-bottom: 16px;
   font-size: 14px;
 }
+input[type='file'] {
+  padding: 10px;
+  background: #fafafa;
+  cursor: pointer;
+}

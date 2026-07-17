@@ -51,6 +51,9 @@
     <label>Date</label>
     <input type="date" [(ngModel)]="date" name="date" />
 
+    <label>Receipt Image (optional)</label>
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+
     <button type="submit" class="save-btn" [disabled]="isLoading">
       {{ isLoading ? 'Saving...' : 'Save' }}
     </button>
